@@ -32,6 +32,8 @@ while True:
                     print("Date cannot be in the future. Please enter a valid date.")
                     time.sleep(1)
                     continue
+                else:
+                    date = date.strftime("%Y-%m-%d")
                 break
             except ValueError:
                 print("Invalid date format. Please enter the date in YYYY-MM-DD format.")
