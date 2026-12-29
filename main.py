@@ -1,3 +1,4 @@
+from datetime import datetime
 results = []
 
 while True:
@@ -13,7 +14,16 @@ while True:
         print("Add a new result.")
         subject = input("Enter the subject name: ")
         topic = input("Enter the topic: ")
-        date = input("Enter the date (YYYY-MM-DD): ")
+        while True:
+            try:    
+                date_input = input("Enter the date (YYYY-MM-DD): ")
+                date = datetime.strptime(date_input, "%Y-%m-%d")
+                if date > datetime.today():
+                    print("Date cannot be in the future. Please enter a valid date.")
+                    continue
+                break
+            except ValueError:
+                print("Invalid date format. Please enter the date in YYYY-MM-DD format.")
         while True:
             try: 
                 score = float(input("Enter the score: "))
