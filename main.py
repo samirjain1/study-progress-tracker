@@ -13,8 +13,16 @@ while True:
         print("Add a new result.")
         subject = input("Enter the subject name: ")
         topic = input("Enter the topic: ")
-        score = input("Enter the score: ")
-        date = input("Enter the date (YY-MM-DD): ")
+        date = input("Enter the date (YYYY-MM-DD): ")
+        while True:
+            try: 
+                score = float(input("Enter the score: "))
+                if score < 0 or score > 100:
+                    print("Score must be between 0 and 100.")
+                    continue   
+                break
+            except ValueError:
+                print("Invalid score. Please enter a valid score (0-100).")
         print(f"Result added: {subject} - {topic}, {score}%, {date}")
         result = {
             "subject": subject,
@@ -25,8 +33,20 @@ while True:
         results.append(result)
     elif input_choice == "2":
         print("Displaying all results...")
+        if len(results) == 0:
+            print("No results to display.")
+        else:
+            for result in results:
+                print(f"Result: {result['subject']} - {result['topic']}, {result['score']}%, {result['date']}")
     elif input_choice == "3":
-        print("Calculating subject average...")
+        subject_choice = input("Enter the subject name: ")
+        subject_results = [result for result in results if result['subject'].lower() == subject_choice.lower()]
+        if len(subject_results) == 0:
+            print(f"No results found for subject: {subject_choice}")
+        else:
+            totalscore = sum(result['score'] for result in subject_results)
+            average = totalscore / len(subject_results)
+            print(f"Subject average for {subject_choice}: {average}%")
     elif input_choice == "4":
         print("Exiting the program.")
         break
